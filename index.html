@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 ZAP Deutsch – Prüfungsvorbereitung Kurzzeitgymnasium Kanton Zürich</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f97316;
+            --error: #ef4444;
+        }
+
+        * { font-family: 'Inter', sans-serif; }
+
+        body { 
+            background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 50%, #fff7ed 100%);
+            min-height: 100vh;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #5b21b6 50%, #9d174d 100%);
+        }
+
+        .day-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .day-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .day-card.sprachpruefung { border-left-color: #2563eb; }
+        .day-card.aufsatz { border-left-color: #7c3aed; }
+        .day-card.grammatik { border-left-color: #10b981; }
+        .day-card.wortschatz { border-left-color: #f59e0b; }
+        .day-card.pruefung { border-left-color: #ef4444; }
+        .day-card.repetition { border-left-color: #ec4899; }
+
+        .badge-sprach { background: #dbeafe; color: #1e40af; }
+        .badge-aufsatz { background: #ede9fe; color: #5b21b6; }
+        .badge-gramm { background: #d1fae5; color: #065f46; }
+        .badge-wort { background: #fef3c7; color: #92400e; }
+        .badge-pruef { background: #fee2e2; color: #991b1b; }
+        .badge-rep { background: #fce7f3; color: #9d174d; }
+
+        .tip-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border-left: 4px solid #2563eb;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+            border-left: 4px solid #10b981;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-left: 4px solid #f59e0b;
+        }
+
+        .knowledge-box {
+            background: linear-gradient(135deg, #faf5ff, #fdf2f8);
+            border-left: 4px solid #7c3aed;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .task-checkbox:checked + .task-label {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.85);
+        }
+
+        details summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details summary::before {
+            content: '▶ ';
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .print-only { display: none; }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block; }
+            body { background: white; }
+            .day-card { break-inside: avoid; }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- STICKY NAVIGATION -->
+<nav class="sticky-nav sticky top-0 z-50 border-b no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">🎯</span>
+            <span class="font-bold text-gray-800">ZAP Deutsch Vorbereitung</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-sm text-gray-500">
+                <span id="daysLeft" class="font-bold text-blue-600"></span> Tage übrig
+            </div>
+            <div class="flex gap-2">
+                <button onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})" class="btn btn-sm btn-ghost">Übersicht</button>
+                <button onclick="document.getElementById('tagesplan').scrollIntoView({behavior:'smooth'})" class="btn btn-sm btn-primary">Tagesplan</button>
+                <button onclick="document.getElementById('grammatik-ref').scrollIntoView({behavior:'smooth'})" class="btn btn-sm btn-ghost">Grammatik</button>
+                <button onclick="document.getElementById('aufsatz-ref').scrollIntoView({behavior:'smooth'})" class="btn btn-sm btn-ghost">Aufsatz</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-gradient text-white py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div>
+                <div class="badge badge-warning badge-lg mb-4">📅 10. Februar – 25. Februar 2026</div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-3">Zentrale Aufnahmeprüfung<br>Deutsch – Kurzzeitgymnasium</h1>
+                <p class="text-xl text-blue-100 mb-4">Kanton Zürich · 2. Sekundarklasse Stufe A · 16-Tage-Intensivprogramm</p>
+                <p class="text-blue-200">Basierend auf der Analyse aller ZAP-Prüfungen 2015–2025</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-6 text-center min-w-[200px]">
+                <div class="text-6xl font-extrabold" id="countdown">16</div>
+                <div class="text-blue-200 mt-2">Tage bis zur Prüfung</div>
+                <div class="mt-4 flex gap-2 justify-center">
+                    <div class="bg-white/20 rounded-lg px-3 py-1 text-sm">45 Min Sprache</div>
+                    <div class="bg-white/20 rounded-lg px-3 py-1 text-sm">90 Min Aufsatz</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- OVERVIEW SECTION -->
+<section id="overview" class="max-w-6xl mx-auto px-4 py-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8">📊 Prüfungsübersicht</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-xl p-5 shadow-sm border">
+            <div class="text-3xl mb-2">📝</div>
+            <h3 class="font-bold text-gray-800">Sprachprüfung</h3>
+            <p class="text-sm text-gray-500 mt-1">45 Minuten · ca. 75 Punkte</p>
+            <p class="text-xs text-gray-400 mt-2">Textverständnis, Wortschatz, Grammatik</p>
+            <div class="badge badge-sprach mt-3">50% der Note</div>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border">
+            <div class="text-3xl mb-2">✍️</div>
+            <h3 class="font-bold text-gray-800">Aufsatz</h3>
+            <p class="text-sm text-gray-500 mt-1">90 Minuten · 4 Themen zur Wahl</p>
+            <p class="text-xs text-gray-400 mt-2">Erzählung, Erörterung, Bildbeschreibung</p>
+            <div class="badge badge-aufsatz mt-3">50% der Note</div>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border">
+            <div class="text-3xl mb-2">📖</div>
+            <h3 class="font-bold text-gray-800">Literarischer Text</h3>
+            <p class="text-sm text-gray-500 mt-1">Kurzgeschichte / Romanauszug</p>
+            <p class="text-xs text-gray-400 mt-2">Moderne deutschsprachige Literatur</p>
+            <div class="badge badge-wort mt-3">Textblatt</div>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border">
+            <div class="text-3xl mb-2">🚫</div>
+            <h3 class="font-bold text-gray-800">Hilfsmittel</h3>
+            <p class="text-sm text-gray-500 mt-1">Sprachprüfung: KEINE erlaubt</p>
+            <p class="text-xs text-gray-400 mt-2">Aufsatz: Rechtschreibwörterbuch erlaubt</p>
+            <div class="badge badge-pruef mt-3">Wichtig!</div>
+        </div>
+    </div>
+
+    <!-- PRÜFUNGSSTRUKTUR DETAIL -->
+    <div class="bg-white rounded-xl p-6 shadow-sm border mb-8">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">🔍 Aufgabentypen der Sprachprüfung (Analyse 2015–2025)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h4 class="font-semibold text-blue-700 mb-2">📖 Textverständnis & Interpretation</h4>
+                <ul class="space-y-1 text-sm text-gray-600">
+                    <li>✅ Richtig/Falsch/Keine Angabe – <span class="text-blue-600 font-medium">Kommt JEDES Jahr</span></li>
+                    <li>✅ Offene Verständnisfragen (in ganzen Sätzen)</li>
+                    <li>✅ Textbelege zu Paraphrasen finden</li>
+                    <li>✅ Figuren-Charakterisierung (Adjektive zuordnen)</li>
+                </ul>
+
+                <h4 class="font-semibold text-amber-700 mb-2 mt-4">📚 Wortschatz & Semantik</h4>
+                <ul class="space-y-1 text-sm text-gray-600">
+                    <li>✅ Synonyme/Antonyme im Kontext</li>
+                    <li>✅ Wortfamilien (Nomen ↔ Verb ↔ Adjektiv)</li>
+                    <li>✅ Kuckucksei (unpassendes Wort streichen)</li>
+                    <li>✅ Redewendungen ergänzen/erklären</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-green-700 mb-2">⚙️ Grammatik & Sprachbetrachtung</h4>
+                <ul class="space-y-1 text-sm text-gray-600">
+                    <li>✅ Zeitformen (Präteritum, Perfekt, Plusquamperfekt, Futur) – <span class="text-blue-600 font-medium">JEDES Jahr</span></li>
+                    <li>✅ Konjunktiv I/II, indirekte Rede – <span class="text-blue-600 font-medium">JEDES Jahr</span></li>
+                    <li>✅ Vier Fälle (Deklination, Lückentexte) – <span class="text-blue-600 font-medium">JEDES Jahr</span></li>
+                    <li>✅ Satzglieder bestimmen (Subjekt, Objekte)</li>
+                    <li>✅ Aktiv ↔ Passiv Umformung</li>
+                    <li>✅ Satzverbindungen mit Konjunktionen</li>
+                    <li>✅ Nominal- ↔ Verbalstil</li>
+                    <li>✅ Wortarten bestimmen</li>
+                    <li>✅ Kommasetzung</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORTSCHRITT -->
+    <div class="bg-white rounded-xl p-6 shadow-sm border mb-8">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">📈 Dein Fortschritt</h3>
+        <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+            <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-purple-500 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p class="text-sm text-gray-500"><span id="progressText">0</span> von 16 Tagen abgeschlossen</p>
+    </div>
+</section>
+
+<!-- ==================== TAGESPLAN ==================== -->
+<section id="tagesplan" class="max-w-6xl mx-auto px-4 pb-16">
+    <h2 class="text-3xl font-bold text-gray-800 mb-2">📅 Dein 16-Tage-Programm</h2>
+    <p class="text-gray-500 mb-8">Jeden Tag systematisch vorbereiten – Schritt für Schritt zum Prüfungserfolg!</p>
+
+    <!-- ===== PHASE 1: GRUNDLAGEN (Tag 1-4) ===== -->
+    <div class="mb-8">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full font-bold text-sm">PHASE 1</div>
+            <h3 class="text-2xl font-bold text-gray-700">Grundlagen aufbauen (Tag 1–4)</h3>
+        </div>
+
+        <!-- TAG 1 -->
+        <div class="day-card grammatik bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag1">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-gramm font-semibold">Grammatik</span>
+                        <span class="badge badge-sprach font-semibold">Textverständnis</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 1 – Dienstag, 10. Februar</h4>
+                    <p class="text-gray-500 text-sm">Zeitformen beherrschen & Leseverstehen Grundlagen</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 90 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Zeitformen repetieren:</strong> Alle 6 Zeitformen (Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Futur II) mit je 5 Beispielsätzen üben. Fokus auf <em>starke/unregelmässige Verben</em>.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>20 Min – Starke Verben lernen:</strong> Liste der wichtigsten starken Verben durchgehen (z.B. lesen-las-gelesen, schreiben-schrieb-geschrieben, treiben-trieb-getrieben).</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>40 Min – Sprachprüfung 2025 anschauen:</strong> Text «Schiffe» von Marlene Röder lesen. Aufgaben 1–3 (Textverständnis) lösen. Nur lesen und verstehen – noch keine Grammatikaufgaben.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Zeitformen-Trick:</strong> Erstelle dir eine Tabelle mit den 6 Zeitformen und fülle sie für 10 starke Verben aus. Hänge sie an die Wand!</li>
+                            <li><strong>Perfekt bilden:</strong> Denke an die Regel: «sein» bei Bewegung & Zustandsänderung (gehen → ist gegangen), «haben» beim Rest (lesen → hat gelesen).</li>
+                            <li><strong>Plusquamperfekt:</strong> = Präteritum von haben/sein + Partizip II (hatte gelesen, war gegangen). Drückt die Vorvergangenheit aus.</li>
+                            <li><strong>Futur II:</strong> = werden + Partizip II + haben/sein (wird gelesen haben). Selten, aber kommt in der Prüfung vor!</li>
+                            <li><strong>Leseverstehen:</strong> Lies den Text immer ZWEIMAL. Beim ersten Mal: Gesamtverständnis. Beim zweiten Mal: Details und Markierungen.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-green-700 cursor-pointer">✅ Lösungshinweise</summary>
+                    <div class="solution-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700">Vergleiche deine Zeitformen-Tabelle mit der Lösung der Prüfung 2025. Achte besonders auf:</p>
+                        <ul class="text-sm space-y-1 text-gray-700 mt-2">
+                            <li>• <strong>Häufige Fehler:</strong> «er <em>liest</em>» (Präsens) vs. «er <em>las</em>» (Präteritum) – nicht «er <em>leste</em>»!</li>
+                            <li>• <strong>Partizip II:</strong> «ge-schrieb-en» (stark) vs. «ge-kauf-t» (schwach)</li>
+                            <li>• In der Prüfung 2025 kamen Zeitformen-Umformungen als Tabelle – übe genau dieses Format</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-purple-700 cursor-pointer">🎓 Hintergrundwissen</summary>
+                    <div class="knowledge-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700"><strong>Warum Zeitformen so wichtig sind:</strong> In JEDER ZAP-Prüfung seit 2015 kamen Zeitformen-Aufgaben vor. Typisch: Eine Tabelle mit Lücken, wo du Verbformen in verschiedene Zeiten setzen musst. Die Prüfung testet gezielt starke Verben, weil dort die meisten Fehler passieren.</p>
+                        <p class="text-sm text-gray-700 mt-2"><strong>Die 6 Zeitformen im Deutschen:</strong></p>
+                        <table class="table table-sm mt-2 text-xs">
+                            <thead><tr><th>Zeitform</th><th>Beispiel (lesen)</th><th>Signal</th></tr></thead>
+                            <tbody>
+                                <tr><td>Präsens</td><td>er liest</td><td>jetzt, heute</td></tr>
+                                <tr><td>Präteritum</td><td>er las</td><td>damals, gestern (schriftlich)</td></tr>
+                                <tr><td>Perfekt</td><td>er hat gelesen</td><td>gestern (mündlich)</td></tr>
+                                <tr><td>Plusquamperfekt</td><td>er hatte gelesen</td><td>vorher, bevor</td></tr>
+                                <tr><td>Futur I</td><td>er wird lesen</td><td>morgen, bald</td></tr>
+                                <tr><td>Futur II</td><td>er wird gelesen haben</td><td>bis dann, vermutlich</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 2 -->
+        <div class="day-card grammatik bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag2">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-gramm font-semibold">Grammatik</span>
+                        <span class="badge badge-wort font-semibold">Wortschatz</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 2 – Mittwoch, 11. Februar</h4>
+                    <p class="text-gray-500 text-sm">Vier Fälle & Deklination · Wortfamilien & Synonyme</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 90 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Vier Fälle:</strong> Nominativ, Genitiv, Dativ, Akkusativ repetieren. 10 Sätze: Bestimme den Fall der unterstrichenen Wörter. Dann: 10 Lückensätze mit korrekter Deklination ausfüllen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>20 Min – Wortfamilien üben:</strong> Erstelle Tabellen: Nomen → Verb → Adjektiv (z.B. Hoffnung → hoffen → hoffnungsvoll; Angst → ängstigen → ängstlich; Ärger → ärgern → ärgerlich).</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>40 Min – Sprachprüfung 2024 bearbeiten:</strong> Text «Denn schliesslich ist letztes Mal auch nichts passiert» von Kirsten Boie. Aufgaben zu Textverständnis und Wortschatz lösen.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Fälle-Fragen:</strong> Wer/Was? → Nominativ | Wessen? → Genitiv | Wem? → Dativ | Wen/Was? → Akkusativ</li>
+                            <li><strong>Genitiv-Tipp:</strong> Der Genitiv ist in der Prüfung besonders häufig! Achte auf: «des Mannes», «der Frau», «des Kindes», «der Kinder»</li>
+                            <li><strong>Präpositionen + Fall:</strong> Merke: mit/nach/von/zu/aus/bei/seit → DATIV | für/um/durch/gegen/ohne → AKKUSATIV | wegen/trotz/während → GENITIV</li>
+                            <li><strong>Wortfamilien:</strong> In der Prüfung kommt oft eine Tabelle mit Lücken. Tipp: Denke an die Endungen: -ung/-heit/-keit (Nomen), -lich/-ig/-bar (Adjektiv)</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-green-700 cursor-pointer">✅ Lösungshinweise</summary>
+                    <div class="solution-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700"><strong>Prüfung 2024 – Wortschatz-Aufgaben:</strong> Der Text von Kirsten Boie thematisiert Diskriminierung und Alltagsrassismus. Typische Wortschatz-Aufgaben:</p>
+                        <ul class="text-sm space-y-1 text-gray-700 mt-2">
+                            <li>• Synonyme im Kontext finden (z.B. «murmeln» = «leise sprechen»)</li>
+                            <li>• Wortfelder: Welches Wort passt nicht? → Das «Kuckucksei» streichen</li>
+                            <li>• Tipp: Lies den ganzen Satz, in dem das Wort steht, bevor du antwortest</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-purple-700 cursor-pointer">🎓 Hintergrundwissen</summary>
+                    <div class="knowledge-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700"><strong>Die 4 Fälle – Eselsbrücke:</strong></p>
+                        <table class="table table-sm mt-2 text-xs">
+                            <thead><tr><th>Fall</th><th>Frage</th><th>Männlich</th><th>Weiblich</th><th>Sächlich</th><th>Mehrzahl</th></tr></thead>
+                            <tbody>
+                                <tr><td>Nominativ</td><td>Wer?</td><td>der Mann</td><td>die Frau</td><td>das Kind</td><td>die Kinder</td></tr>
+                                <tr><td>Genitiv</td><td>Wessen?</td><td>des Mannes</td><td>der Frau</td><td>des Kindes</td><td>der Kinder</td></tr>
+                                <tr><td>Dativ</td><td>Wem?</td><td>dem Mann</td><td>der Frau</td><td>dem Kind</td><td>den Kindern</td></tr>
+                                <tr><td>Akkusativ</td><td>Wen?</td><td>den Mann</td><td>die Frau</td><td>das Kind</td><td>die Kinder</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-sm text-gray-700 mt-2"><strong>Adjektiv-Deklination:</strong> Die Endungen ändern sich je nach Fall UND Begleiter (der/ein/kein). Das ist der schwierigste Teil – übe ihn täglich!</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 3 -->
+        <div class="day-card grammatik bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag3">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-gramm font-semibold">Grammatik</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 3 – Donnerstag, 12. Februar</h4>
+                    <p class="text-gray-500 text-sm">Konjunktiv I & II · Indirekte Rede</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 90 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Konjunktiv I lernen:</strong> Bildung: Infinitivstamm + e (er komme, sie habe, er sei). Verwendung: Indirekte Rede! Übe 10 Sätze: Direkte → Indirekte Rede umformen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>20 Min – Konjunktiv II lernen:</strong> Bildung: Präteritumstamm + Umlaut + e (käme, hätte, wäre, ginge). Oder: würde + Infinitiv. Verwendung: Irreale Wünsche & Bedingungen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>40 Min – Prüfungen 2023 und 2022 durcharbeiten:</strong> Fokus auf die Konjunktiv-Aufgaben. In der Prüfung wird oft verlangt: Direkte Rede → Indirekte Rede OHNE «dass».</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Indirekte Rede OHNE «dass»:</strong> Das ist DER Klassiker in der Prüfung! Beispiel: Er sagte: «Ich bin müde.» → Er sagte, er <em>sei</em> müde. (NICHT: Er sagte, dass er müde sei.)</li>
+                            <li><strong>Konjunktiv I = Indikativ?</strong> Wenn Konjunktiv I und Indikativ gleich aussehen (z.B. «sie kommen» = «sie kommen»), nimm Konjunktiv II: «sie <em>kämen</em>»</li>
+                            <li><strong>Pronomen anpassen!</strong> «Ich habe» → er/sie <em>habe</em>. «Mein Hund» → sein/ihr Hund. «Wir gehen» → sie <em>gingen</em> (Konj. II, weil Konj. I = Indikativ)</li>
+                            <li><strong>Zeitverschiebung:</strong> Die Zeitform ändert sich NICHT in der indirekten Rede im Deutschen (anders als im Englischen)!</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-green-700 cursor-pointer">✅ Lösungshinweise</summary>
+                    <div class="solution-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700"><strong>Typische Prüfungsaufgabe (aus ZAP 2016, 2017, 2018):</strong></p>
+                        <div class="bg-white rounded-lg p-3 mt-2 border text-sm">
+                            <p><strong>Direkt:</strong> «Ich bin heute krank und kann nicht kommen.»</p>
+                            <p class="mt-1"><strong>Indirekt:</strong> Er sagte, er <em>sei</em> heute krank und <em>könne</em> nicht kommen.</p>
+                            <p class="mt-2"><strong>Direkt:</strong> «Wir haben das Buch gelesen.»</p>
+                            <p class="mt-1"><strong>Indirekt:</strong> Sie sagten, sie <em>hätten</em> das Buch gelesen. (Konj. II, weil Konj. I = Indikativ)</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-purple-700 cursor-pointer">🎓 Hintergrundwissen</summary>
+                    <div class="knowledge-box rounded-lg p-4 mt-2">
+                        <table class="table table-sm mt-2 text-xs">
+                            <thead><tr><th>Person</th><th>Konjunktiv I</th><th>Konjunktiv II</th><th>Ersatzform</th></tr></thead>
+                            <tbody>
+                                <tr><td>ich</td><td>ich komme ⚠️</td><td>ich käme</td><td>ich würde kommen</td></tr>
+                                <tr><td>du</td><td>du kommest</td><td>du kämest</td><td>du würdest kommen</td></tr>
+                                <tr><td>er/sie</td><td>er komme ✅</td><td>er käme</td><td>er würde kommen</td></tr>
+                                <tr><td>wir</td><td>wir kommen ⚠️</td><td>wir kämen</td><td>wir würden kommen</td></tr>
+                                <tr><td>sie (Pl.)</td><td>sie kommen ⚠️</td><td>sie kämen</td><td>sie würden kommen</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-sm text-gray-700 mt-2">⚠️ = gleich wie Indikativ → verwende dann Konjunktiv II!</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 4 -->
+        <div class="day-card grammatik bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag4">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-gramm font-semibold">Grammatik</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 4 – Freitag, 13. Februar</h4>
+                    <p class="text-gray-500 text-sm">Aktiv & Passiv · Satzglieder · Wortarten</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 90 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>25 Min – Aktiv ↔ Passiv:</strong> 10 Sätze von Aktiv in Passiv umformen und umgekehrt. Beachte: Zeitformen bleiben gleich! (Der Hund beisst den Mann → Der Mann wird vom Hund gebissen.)</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>25 Min – Satzglieder bestimmen:</strong> Subjekt, Prädikat, Dativobjekt, Akkusativobjekt, Genitivobjekt in 10 Sätzen bestimmen. Methode: Frageprobe!</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>40 Min – Prüfung 2021 lösen:</strong> Sprachprüfung zum Text «Eine grössere Anschaffung» von Wolfgang Hildesheimer. Fokus: Satzglieder und Passiv-Aufgaben.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Passiv-Formel:</strong> werden + Partizip II. In allen Zeiten: wird gebissen (Präs.), wurde gebissen (Prät.), ist gebissen worden (Perfekt), war gebissen worden (Plusqu.)</li>
+                            <li><strong>Satzglieder finden:</strong> Subjekt: Wer/Was? | Akkusativobjekt: Wen/Was? | Dativobjekt: Wem? | Genitivobjekt: Wessen?</li>
+                            <li><strong>Wortarten:</strong> Die 10 Wortarten: Nomen, Verb, Adjektiv, Adverb, Pronomen, Artikel, Präposition, Konjunktion, Interjektion, Partikel</li>
+                            <li><strong>Prüfungs-Trick:</strong> Bei «Unterstreiche das Akkusativobjekt» immer die Frageprobe machen: «Wen oder was [Verb] [Subjekt]?»</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-green-700 cursor-pointer">✅ Lösungshinweise</summary>
+                    <div class="solution-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700"><strong>Passiv-Umformung Beispiele:</strong></p>
+                        <div class="bg-white rounded-lg p-3 mt-2 border text-sm">
+                            <p><strong>Aktiv:</strong> Der Lehrer korrigiert die Prüfungen.</p>
+                            <p><strong>Passiv:</strong> Die Prüfungen <em>werden</em> vom Lehrer <em>korrigiert</em>.</p>
+                            <p class="mt-2"><strong>Aktiv (Prät.):</strong> Die Polizei verhaftete den Dieb.</p>
+                            <p><strong>Passiv (Prät.):</strong> Der Dieb <em>wurde</em> von der Polizei <em>verhaftet</em>.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-purple-700 cursor-pointer">🎓 Hintergrundwissen</summary>
+                    <div class="knowledge-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700"><strong>Passive in der Prüfung:</strong> Aktiv/Passiv-Umformung kam in den ZAP-Prüfungen 2015, 2016, 2017 und 2021 vor. Oft muss man auch den Nominal- in den Verbalstil umformen, was eng verwandt ist:</p>
+                        <div class="bg-white rounded-lg p-3 mt-2 border text-sm">
+                            <p><strong>Nominalstil:</strong> Trotz des starken Regens ging er spazieren.</p>
+                            <p><strong>Verbalstil:</strong> Obwohl es stark regnete, ging er spazieren.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PHASE 2: VERTIEFUNG (Tag 5-8) ===== -->
+    <div class="mb-8">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full font-bold text-sm">PHASE 2</div>
+            <h3 class="text-2xl font-bold text-gray-700">Vertiefung & Aufsatz (Tag 5–8)</h3>
+        </div>
+
+        <!-- TAG 5 -->
+        <div class="day-card aufsatz bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag5">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-aufsatz font-semibold">Aufsatz</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 5 – Samstag, 14. Februar</h4>
+                    <p class="text-gray-500 text-sm">Aufsatz-Strategien lernen · Erzählung üben</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 120 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Aufsatztypen studieren:</strong> Lies die Aufsatzthemen von 2020–2025 durch. Erkenne die 4 Typen: Erzählung, Erörterung, Bildbeschreibung, Fortsetzungsgeschichte.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>90 Min – AUFSATZ SCHREIBEN:</strong> Wähle ein Thema von 2023: «Weg von zuhause» (Erzählung) oder «Abfall und Recycling» (Erörterung). Schreibe einen vollständigen Aufsatz in 90 Minuten. Nutze ein Rechtschreibwörterbuch.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <h6 class="font-bold text-gray-800 mb-2">Aufbau einer Erzählung:</h6>
+                        <ul class="text-sm space-y-1 text-gray-700">
+                            <li>1️⃣ <strong>Einleitung (10%):</strong> Wer? Wo? Wann? Ausgangslage schildern</li>
+                            <li>2️⃣ <strong>Hauptteil (70%):</strong> Spannungsbogen aufbauen → Problem/Konflikt → Höhepunkt → Lösung/Wendung</li>
+                            <li>3️⃣ <strong>Schluss (20%):</strong> Auflösung, Reflexion, überraschendes Ende</li>
+                        </ul>
+                        <h6 class="font-bold text-gray-800 mb-2 mt-3">Aufbau einer Erörterung:</h6>
+                        <ul class="text-sm space-y-1 text-gray-700">
+                            <li>1️⃣ <strong>Einleitung:</strong> Thema einführen, Fragestellung</li>
+                            <li>2️⃣ <strong>Pro-Argumente:</strong> Mindestens 3, mit Beispielen</li>
+                            <li>3️⃣ <strong>Contra-Argumente:</strong> Mindestens 2, mit Beispielen</li>
+                            <li>4️⃣ <strong>Schluss:</strong> Eigene Meinung begründen</li>
+                        </ul>
+                        <div class="warning-box rounded-lg p-3 mt-3">
+                            <p class="text-sm"><strong>⚠️ Häufige Fehler:</strong> Zu kurz! Schreibe mindestens 1.5–2 Seiten. Plane 5 Min für Planung und 5 Min für Korrekturlesen ein.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-green-700 cursor-pointer">✅ Bewertungskriterien</summary>
+                    <div class="solution-box rounded-lg p-4 mt-2">
+                        <p class="text-sm text-gray-700"><strong>So wird der Aufsatz bewertet:</strong></p>
+                        <ul class="text-sm space-y-1 text-gray-700 mt-2">
+                            <li>📝 <strong>Inhalt:</strong> Passt der Text zum Thema? Ist er originell und durchdacht?</li>
+                            <li>🏗️ <strong>Aufbau:</strong> Klare Einleitung, Hauptteil, Schluss? Logischer roter Faden?</li>
+                            <li>🗣️ <strong>Ausdruck:</strong> Abwechslungsreiche Sprache? Treffende Wortwahl? Verschiedene Satzanfänge?</li>
+                            <li>✍️ <strong>Sprachrichtigkeit:</strong> Korrekte Rechtschreibung, Grammatik und Zeichensetzung?</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-purple-700 cursor-pointer">🎓 Hintergrundwissen – Alle Aufsatzthemen 2015–2025</summary>
+                    <div class="knowledge-box rounded-lg p-4 mt-2 text-sm text-gray-700">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <p class="font-bold">2025:</p>
+                                <p>1. Abkürzungen · 2. Ich sehe was, was du nicht siehst · 3. Neugier · 4. Verkehrsmittel</p>
+                                <p class="font-bold mt-2">2024:</p>
+                                <p>1. Der perfekte Ort · 2. Noch 24 Stunden... · 3. Darauf bin ich stolz · 4. Das müsste man verbieten!</p>
+                                <p class="font-bold mt-2">2023:</p>
+                                <p>1. Abfall/Recycling · 2. Weg von zuhause · 3. Die Schweiz verändern · 4. Versprochen ist versprochen</p>
+                                <p class="font-bold mt-2">2022:</p>
+                                <p>1. Influencer*innen · 2. Haushalt gegen Bezahlung · 3. Der Ausflug · 4. Kraft der Natur</p>
+                                <p class="font-bold mt-2">2021:</p>
+                                <p>1. Sich rächen · 2. Mann mit Hund · 3. Mehrfamilienhaus · 4. Rituale</p>
+                            </div>
+                            <div>
+                                <p class="font-bold">2020:</p>
+                                <p>1. Homeschooling · 2. Selbstvertrauen · 3. Neues Umfeld · 4. Neugierige Freunde</p>
+                                <p class="font-bold mt-2">2019:</p>
+                                <p>1. Minimalistisch leben · 2. Paul ist weg · 3. Jahreszeiten · 4. Schulstart 9 Uhr</p>
+                                <p class="font-bold mt-2">2018:</p>
+                                <p>1. Fotografieren · 2. Bewunderung · 3. Mein Wohnort · 4. Von allem zu viel</p>
+                                <p class="font-bold mt-2">2017:</p>
+                                <p>1. Verantwortung · 2. Peinlicher Moment · 3. Olympische Spiele · 4. Vor dem Bildschirm</p>
+                                <p class="font-bold mt-2">2016:</p>
+                                <p>1. Falsche Freunde · 2. Nachts unterwegs · 3. Wer andere besucht... · 4. Werbung</p>
+                                <p class="font-bold mt-2">2015:</p>
+                                <p>1. Das andere Geschlecht · 2. Ein mutiger Mensch · 3. Offline · 4. Familie</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 6 -->
+        <div class="day-card sprachpruefung bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-sprach font-semibold">Sprachprüfung</span>
+                        <span class="badge badge-gramm font-semibold">Konjunktionen</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 6 – Sonntag, 15. Februar</h4>
+                    <p class="text-gray-500 text-sm">Satzverbindungen & Konjunktionen · Kommasetzung · Prüfung 2020</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 90 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Konjunktionen lernen:</strong> Nebenordnende (und, oder, aber, denn, sondern) vs. Unterordnende (weil, obwohl, dass, wenn, als, nachdem, bevor, während). Satzstellung beachten!</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>20 Min – Kommasetzung üben:</strong> Regeln: Komma vor unterordnenden Konjunktionen, bei Aufzählungen, vor «aber/sondern/jedoch». 10 Sätze: Fehlende Kommas setzen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>40 Min – Sprachprüfung 2020 lösen:</strong> Text «Die Zeit ist ein Ding mit Beulen» von Hans Maarten van den Brink. Vollständig durcharbeiten mit Lösungskontrolle.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Satzstellung nach Konjunktionen:</strong></li>
+                            <li>• Nebenordnende (und/oder/aber/denn): Hauptsatz-Stellung (Verb auf Position 2)</li>
+                            <li>• Unterordnende (weil/obwohl/dass/wenn): Nebensatz-Stellung (Verb am ENDE!)</li>
+                            <li><strong>Prüfungs-Aufgabe:</strong> Oft musst du zwei Hauptsätze mit einer passenden Konjunktion verbinden. Achte dabei auf den logischen Zusammenhang!</li>
+                            <li><strong>Nominal → Verbal:</strong> «Trotz des Regens» → «Obwohl es regnete» (kommt sehr häufig!)</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-purple-700 cursor-pointer">🎓 Hintergrundwissen – Konjunktionen-Übersicht</summary>
+                    <div class="knowledge-box rounded-lg p-4 mt-2">
+                        <table class="table table-sm text-xs">
+                            <thead><tr><th>Typ</th><th>Konjunktionen</th><th>Bedeutung</th><th>Verb-Position</th></tr></thead>
+                            <tbody>
+                                <tr><td rowspan="5">Unterordnend</td><td>weil, da</td><td>Grund</td><td rowspan="5">Am Ende!</td></tr>
+                                <tr><td>obwohl, obgleich</td><td>Gegensatz</td></tr>
+                                <tr><td>wenn, falls</td><td>Bedingung</td></tr>
+                                <tr><td>als, nachdem, bevor</td><td>Zeit</td></tr>
+                                <tr><td>dass, ob</td><td>Inhalt</td></tr>
+                                <tr><td rowspan="3">Nebenordnend</td><td>und, oder</td><td>Verbindung</td><td rowspan="3">Position 2</td></tr>
+                                <tr><td>aber, doch, jedoch</td><td>Gegensatz</td></tr>
+                                <tr><td>denn</td><td>Grund</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 7 -->
+        <div class="day-card aufsatz bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag7">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-aufsatz font-semibold">Aufsatz</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 7 – Montag, 16. Februar</h4>
+                    <p class="text-gray-500 text-sm">Erörterung üben · Argumentieren lernen</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 120 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Erörterung-Struktur:</strong> Lerne den 5-Absatz-Aufbau: Einleitung → Pro 1+2+3 → Contra 1+2 → Eigene Meinung → Schluss. Übe mit dem Thema «Influencer*innen» (2022).</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>90 Min – AUFSATZ SCHREIBEN:</strong> Wähle: «Das müsste man doch verbieten!» (2024) oder «Schulstart erst um 9 Uhr?» (2019). Schreibe eine vollständige Erörterung unter Prüfungsbedingungen.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Argument-Formel:</strong> These → Begründung → Beispiel. Z.B.: «Schulstart um 9 Uhr wäre sinnvoll (These), weil Jugendliche wissenschaftlich erwiesen mehr Schlaf brauchen (Begründung). Eine Studie der ETH zeigt, dass Schüler mit späterem Start bessere Noten haben (Beispiel).»</li>
+                            <li><strong>Formulierungshilfen:</strong> «Einerseits… andererseits…» | «Dafür spricht, dass…» | «Ein weiteres Argument ist…» | «Dem ist entgegenzuhalten, dass…» | «Abschliessend lässt sich sagen, dass…»</li>
+                            <li><strong>Wichtig:</strong> Immer BEIDE Seiten zeigen, auch wenn du eine Meinung hast! Im Schluss darfst du dann Position beziehen.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 8 -->
+        <div class="day-card wortschatz bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag8">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-wort font-semibold">Wortschatz</span>
+                        <span class="badge badge-sprach font-semibold">Textanalyse</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 8 – Dienstag, 17. Februar</h4>
+                    <p class="text-gray-500 text-sm">Redewendungen · Textanalyse-Techniken · Prüfung 2019</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 90 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>25 Min – Redewendungen lernen:</strong> 20 wichtige Redewendungen mit Bedeutung: «ins Fettnäpfchen treten», «auf dem Holzweg sein», «jemandem auf die Finger schauen», «sich in die Höhle des Löwen wagen», etc.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>25 Min – Erzählperspektive & Stilmittel:</strong> Ich-Erzähler, Er/Sie-Erzähler, auktorialer Erzähler. Stilmittel: Metapher, Vergleich, Personifikation, Ironie, Anapher.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>40 Min – Sprachprüfung 2019 lösen:</strong> Text «Baba Dunjas letzte Liebe» von Alina Bronsky. Alle Aufgaben bearbeiten + Lösungskontrolle.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps & Strategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Redewendungen in der Prüfung:</strong> Du musst sie ergänzen ODER erklären. Z.B.: «Er hat den Nagel auf den _____ getroffen» → Kopf. Bedeutung: etwas genau richtig erfasst haben.</li>
+                            <li><strong>Textanalyse-Methode:</strong> Lies den Text → Markiere Schlüsselstellen → Achte auf Figuren, Handlung, Wendepunkte → Untersuche die Sprache (bildhaft? sachlich? ironisch?)</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary class="font-semibold text-purple-700 cursor-pointer">🎓 Wichtige Redewendungen</summary>
+                    <div class="knowledge-box rounded-lg p-4 mt-2 text-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div>
+                                <p>• <strong>auf dem Holzweg sein</strong> = sich irren</p>
+                                <p>• <strong>ins Fettnäpfchen treten</strong> = etwas Unpassendes sagen</p>
+                                <p>• <strong>mit dem Feuer spielen</strong> = etwas Gefährliches tun</p>
+                                <p>• <strong>den Nagel auf den Kopf treffen</strong> = genau richtig liegen</p>
+                                <p>• <strong>Eulen nach Athen tragen</strong> = etwas Überflüssiges tun</p>
+                            </div>
+                            <div>
+                                <p>• <strong>aus allen Wolken fallen</strong> = sehr überrascht sein</p>
+                                <p>• <strong>auf der Leitung stehen</strong> = etwas nicht verstehen</p>
+                                <p>• <strong>die Katze im Sack kaufen</strong> = blindes Vertrauen</p>
+                                <p>• <strong>jemanden an der Nase herumführen</strong> = jemanden täuschen</p>
+                                <p>• <strong>den Mund zu voll nehmen</strong> = übertreiben/angeben</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PHASE 3: PRÜFUNGSTRAINING (Tag 9-12) ===== -->
+    <div class="mb-8">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-bold text-sm">PHASE 3</div>
+            <h3 class="text-2xl font-bold text-gray-700">Prüfungstraining (Tag 9–12)</h3>
+        </div>
+
+        <!-- TAG 9 -->
+        <div class="day-card pruefung bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag9">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-pruef font-semibold">Prüfungssimulation</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 9 – Mittwoch, 18. Februar</h4>
+                    <p class="text-gray-500 text-sm">Vollständige Prüfungssimulation: Sprachprüfung 2018</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 120 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>45 Min – PRÜFUNGSSIMULATION:</strong> Sprachprüfung 2018 («Der Spaziergang» von Marie Luise Kaschnitz) unter echten Bedingungen lösen: Timer stellen, KEIN Wörterbuch, keine Unterbrechungen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Selbstkorrektur:</strong> Mit dem Lösungsblatt 2018 vergleichen. Jeden Fehler notieren und das Thema identifizieren (Zeitform? Konjunktiv? Textverständnis?).</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Schwachstellen üben:</strong> Die 3 häufigsten Fehlertypen gezielt nacharbeiten.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Prüfungsstrategien</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Zeiteinteilung (45 Min):</strong> 5 Min Text lesen | 35 Min Aufgaben lösen | 5 Min kontrollieren</li>
+                            <li><strong>Reihenfolge:</strong> Beginne mit den Aufgaben, die du sicher kannst. Schwierige Aufgaben am Schluss.</li>
+                            <li><strong>Textbelege:</strong> Wenn nach Zeilennummern gefragt wird, sei GENAU. Falsche Zeile = 0 Punkte.</li>
+                            <li><strong>Rechtschreibung:</strong> Zählt in Grammatikaufgaben! «Er las» (richtig) vs. «Er lass» (falsch) = 0 Punkte!</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 10 -->
+        <div class="day-card aufsatz bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag10">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-aufsatz font-semibold">Aufsatz</span>
+                        <span class="badge badge-pruef font-semibold">Prüfung</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 10 – Donnerstag, 19. Februar</h4>
+                    <p class="text-gray-500 text-sm">Aufsatz-Prüfungssimulation · Bildbeschreibung & Fortsetzungsgeschichte</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 120 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>20 Min – Bildbeschreibung lernen:</strong> Aufbau: Was sehe ich? (Beschreibung) → Was bedeutet es? (Interpretation) → Was denke ich darüber? (Reflexion). Studie: Aufsatzthemen 2022 und 2023.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>10 Min – Fortsetzungsgeschichte lernen:</strong> Wichtig: Den Anfang WÖRTLICH abschreiben! Dann: Stil beibehalten, Figuren weiterentwickeln, Spannung aufbauen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>90 Min – AUFSATZ-SIMULATION:</strong> Wähle ein Thema von 2024 und schreibe unter echten Bedingungen (90 Min, Wörterbuch erlaubt).</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps für Fortsetzungsgeschichte</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Schritt 1:</strong> Lies den Anfang sorgfältig. Wer sind die Figuren? Wo spielt es? Welche Stimmung herrscht?</li>
+                            <li><strong>Schritt 2:</strong> Schreibe den vorgegebenen Anfang WÖRTLICH ab (ab der fett markierten Stelle)</li>
+                            <li><strong>Schritt 3:</strong> Setze nahtlos fort. Behalte die Erzählperspektive bei (Ich-Form oder Er/Sie-Form)!</li>
+                            <li><strong>Schritt 4:</strong> Entwickle einen Spannungsbogen mit überraschendem Ende</li>
+                            <li>⚠️ Die Fortsetzungsgeschichte kam 2019 (Gorelik), 2021 (Zipfel) und 2022 (Moser) vor – ein häufiger Typ!</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 11 -->
+        <div class="day-card pruefung bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag11">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-pruef font-semibold">Prüfungssimulation</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 11 – Freitag, 20. Februar</h4>
+                    <p class="text-gray-500 text-sm">Vollständige Prüfungssimulation: Sprachprüfung 2017</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 120 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>45 Min – PRÜFUNGSSIMULATION:</strong> Sprachprüfung 2017 («Hauptbahnhof» von Ulrike Ulrich). Echte Prüfungsbedingungen: 45 Min, keine Hilfsmittel.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Fehleranalyse:</strong> Vergleiche mit Lösungsblatt. Erstelle eine «Fehlerliste» mit den Kategorien: Textverständnis, Wortschatz, Grammatik, Sonstiges.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Gezieltes Nacharbeiten:</strong> Wiederhole die Themen, bei denen du die meisten Fehler gemacht hast.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAG 12 -->
+        <div class="day-card pruefung bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag12">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-pruef font-semibold">Prüfungssimulation</span>
+                        <span class="badge badge-aufsatz font-semibold">Aufsatz</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 12 – Samstag, 21. Februar</h4>
+                    <p class="text-gray-500 text-sm">Komplette Prüfungssimulation: Sprachprüfung 2016 + Aufsatz</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 180 Min) – GROSSER PRÜFUNGSTAG</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>45 Min – Sprachprüfung 2016:</strong> «Der Bassist» von Franz Hohler. Unter Prüfungsbedingungen lösen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>15 Min Pause</strong></span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>90 Min – Aufsatz schreiben:</strong> Wähle ein Thema von 2025: «Neugier» (Erörterung) oder «Ich sehe was, was du nicht siehst» (Erzählung). Echte Bedingungen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Korrektur beider Teile:</strong> Vergleiche Sprachprüfung mit Lösung. Lies deinen Aufsatz laut vor – klingt er flüssig?</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps für den Prüfungstag</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>Simulation = Ernstfall:</strong> Handy weg, Timer stellen, gleiche Tageszeit wie die Prüfung</li>
+                            <li><strong>Aufsatz laut vorlesen:</strong> Wenn du beim Vorlesen stolperst, sind die Sätze zu lang oder kompliziert</li>
+                            <li><strong>Selbstbewertung:</strong> Gib dir ehrlich Punkte: Inhalt /4, Aufbau /4, Ausdruck /4, Sprachrichtigkeit /4</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PHASE 4: FEINSCHLIFF (Tag 13-16) ===== -->
+    <div class="mb-8">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full font-bold text-sm">PHASE 4</div>
+            <h3 class="text-2xl font-bold text-gray-700">Feinschliff & Repetition (Tag 13–16)</h3>
+        </div>
+
+        <!-- TAG 13 -->
+        <div class="day-card repetition bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag13">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-rep font-semibold">Repetition</span>
+                        <span class="badge badge-gramm font-semibold">Grammatik</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 13 – Sonntag, 22. Februar</h4>
+                    <p class="text-gray-500 text-sm">Schwachstellen beheben · Grammatik-Repetition · Prüfung 2015</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 90 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>20 Min – Fehlerliste durchgehen:</strong> Schaue dir alle Fehler der letzten Tage an. Welche 3 Themen bereiten dir noch Mühe?</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Grammatik-Blitz:</strong> Schnelltest: 5 Zeitformen-Sätze, 5 Konjunktiv-Sätze, 5 Passiv-Sätze, 5 Fälle-Sätze. Alles ohne nachzuschauen.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>40 Min – Sprachprüfung 2015:</strong> «Kaspar Hauser» (Roman Bucheli/NZZ). Letzte vollständige Prüfung als Übung.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAG 14 -->
+        <div class="day-card aufsatz bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag14">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-aufsatz font-semibold">Aufsatz</span>
+                        <span class="badge badge-rep font-semibold">Repetition</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 14 – Montag, 23. Februar</h4>
+                    <p class="text-gray-500 text-sm">Letzter Aufsatz · Formulierungen perfektionieren</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 120 Min)</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>30 Min – Formulierungshilfen sammeln:</strong> Erstelle eine Liste mit 20 starken Satzanfängen und Übergangswörtern für den Aufsatz. Z.B.: «Überdies...», «Dennoch...», «Es ist bemerkenswert, dass...», «Ferner sei erwähnt...»</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>90 Min – LETZTER AUFSATZ:</strong> Wähle ein freies Thema, das noch NICHT geübt wurde. Schreibe deinen besten Aufsatz. Achte besonders auf abwechslungsreiche Sprache und korrekte Rechtschreibung.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Power-Formulierungen für den Aufsatz</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="font-bold mb-1">Satzanfänge (Erzählung):</p>
+                                <ul class="space-y-1 text-gray-700">
+                                    <li>• Plötzlich...</li>
+                                    <li>• Ohne Vorwarnung...</li>
+                                    <li>• In diesem Augenblick...</li>
+                                    <li>• Noch bevor er reagieren konnte...</li>
+                                    <li>• Ein Gefühl von... überkam mich</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold mb-1">Übergänge (Erörterung):</p>
+                                <ul class="space-y-1 text-gray-700">
+                                    <li>• Darüber hinaus...</li>
+                                    <li>• Es darf nicht vergessen werden, dass...</li>
+                                    <li>• Dem ist entgegenzuhalten, dass...</li>
+                                    <li>• Abschliessend lässt sich festhalten...</li>
+                                    <li>• Aus meiner Sicht...</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 15 -->
+        <div class="day-card repetition bg-white rounded-xl p-6 shadow-sm border mb-4" id="tag15">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-rep font-semibold">Repetition</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 15 – Dienstag, 24. Februar</h4>
+                    <p class="text-gray-500 text-sm">Gesamtrepetition · Alle Themen kurz durchgehen</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Erledigt</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h5 class="font-semibold text-gray-700 mb-2">📋 Aufgaben heute (ca. 60 Min) – Locker bleiben!</h5>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>15 Min – Zeitformen-Schnelltest:</strong> 10 Verben in alle 6 Zeitformen setzen. Geht es schnell und sicher? ✅</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>10 Min – Konjunktiv-Schnelltest:</strong> 5 Sätze in indirekte Rede umformen. Ohne «dass»! ✅</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>10 Min – Fälle & Konjunktionen:</strong> 5 Lücken-Sätze mit Fällen, 5 Satzverbindungen. ✅</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>15 Min – Aufsatz-Checkliste:</strong> Wiederhole deine Formulierungshilfen. Lies nochmals einen deiner besten Aufsätze.</span>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" class="checkbox checkbox-sm mt-1">
+                            <span class="text-sm"><strong>10 Min – Mentale Vorbereitung:</strong> Visualisiere den Prüfungstag. Du bist vorbereitet! 💪</span>
+                        </label>
+                    </div>
+                </div>
+
+                <details>
+                    <summary class="font-semibold text-blue-700 cursor-pointer">💡 Tipps für den letzten Tag vor der Prüfung</summary>
+                    <div class="tip-box rounded-lg p-4 mt-2">
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li>🧘 <strong>Nicht zu viel lernen!</strong> Am Tag vor der Prüfung nur wiederholen, nichts Neues anfangen.</li>
+                            <li>😴 <strong>Früh ins Bett!</strong> 8–9 Stunden Schlaf sind das beste Lernmittel.</li>
+                            <li>🎒 <strong>Alles bereitgelegen:</strong> Stifte, Radiergummi, Wörterbuch (für Aufsatz), Ausweis</li>
+                            <li>🍎 <strong>Gutes Frühstück:</strong> Iss etwas Nahrhaftes vor der Prüfung</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAG 16 -->
+        <div class="day-card pruefung bg-white rounded-xl p-6 shadow-sm border mb-4 border-2 border-red-200" id="tag16">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="badge badge-pruef font-semibold text-lg px-4 py-1">🎯 PRÜFUNGSTAG</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800">Tag 16 – Mittwoch, 25. Februar</h4>
+                    <p class="text-gray-500 text-sm">Du schaffst das! 💪🌟</p>
+                </div>
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" class="task-checkbox checkbox checkbox-success" onchange="updateProgress()">
+                    <span class="text-sm text-gray-400">Geschafft!</span>
+                </label>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 border">
+                    <h5 class="font-bold text-gray-800 text-lg mb-4">🏆 Dein Prüfungsplan</h5>
+
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm flex-shrink-0">1</div>
+                            <div>
+                                <p class="font-semibold">Sprachprüfung (45 Minuten)</p>
+                                <ul class="text-sm text-gray-600 mt-1 space-y-1">
+                                    <li>• Erst den Text ZWEIMAL lesen (5 Min)</li>
+                                    <li>• Einfache Aufgaben zuerst</li>
+                                    <li>• Bei Unsicherheit: Frageprobe anwenden</li>
+                                    <li>• 5 Minuten zum Kontrollieren aufsparen</li>
+                                    <li>• Rechtschreibung in ALLEN Aufgaben beachten!</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm flex-shrink-0">2</div>
+                            <div>
+                                <p class="font-semibold">Aufsatz (90 Minuten)</p>
+                                <ul class="text-sm text-gray-600 mt-1 space-y-1">
+                                    <li>• Alle 4 Themen lesen (5 Min)</li>
+                                    <li>• Thema wählen, bei dem dir sofort Ideen kommen</li>
+                                    <li>• Kurze Gliederung auf Notizblatt (5 Min)</li>
+                                    <li>• Schreiben (70 Min) – mindestens 1.5 Seiten!</li>
+                                    <li>• Korrekturlesen (10 Min) – laut im Kopf lesen</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
+                    <h5 class="font-bold text-green-800 text-lg mb-2">🌟 Du bist bereit!</h5>
+                    <p class="text-green-700">Du hast 15 Tage lang systematisch geübt. Du kennst alle Aufgabentypen. Du hast mehrere Prüfungssimulationen gemacht. Du hast Aufsätze geschrieben. Vertraue auf deine Vorbereitung – und zeig, was du kannst!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GRAMMATIK-REFERENZ ==================== -->
+<section id="grammatik-ref" class="max-w-6xl mx-auto px-4 pb-16">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">📘 Grammatik-Schnellreferenz</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Zeitformen -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <h3 class="font-bold text-lg text-blue-800 mb-3">⏰ Die 6 Zeitformen</h3>
+            <table class="table table-sm text-xs w-full">
+                <thead><tr><th>Zeitform</th><th>«gehen»</th><th>«lesen»</th><th>«bringen»</th></tr></thead>
+                <tbody>
+                    <tr><td class="font-semibold">Präsens</td><td>er geht</td><td>er liest</td><td>er bringt</td></tr>
+                    <tr><td class="font-semibold">Präteritum</td><td>er ging</td><td>er las</td><td>er brachte</td></tr>
+                    <tr><td class="font-semibold">Perfekt</td><td>er ist gegangen</td><td>er hat gelesen</td><td>er hat gebracht</td></tr>
+                    <tr><td class="font-semibold">Plusquamperfekt</td><td>er war gegangen</td><td>er hatte gelesen</td><td>er hatte gebracht</td></tr>
+                    <tr><td class="font-semibold">Futur I</td><td>er wird gehen</td><td>er wird lesen</td><td>er wird bringen</td></tr>
+                    <tr><td class="font-semibold">Futur II</td><td>er wird gegangen sein</td><td>er wird gelesen haben</td><td>er wird gebracht haben</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Konjunktiv -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <h3 class="font-bold text-lg text-green-800 mb-3">🔀 Konjunktiv & Indirekte Rede</h3>
+            <p class="text-sm text-gray-600 mb-2"><strong>Regel:</strong> Direkte → Indirekte Rede mit Konjunktiv I (OHNE «dass»!)</p>
+            <div class="bg-gray-50 rounded-lg p-3 text-sm space-y-2">
+                <p><strong>Direkt:</strong> «Ich <em>bin</em> krank.» → Er sagte, er <em>sei</em> krank.</p>
+                <p><strong>Direkt:</strong> «Wir <em>haben</em> Zeit.» → Sie sagten, sie <em>hätten</em> Zeit. (Konj. II!)</p>
+                <p><strong>Direkt:</strong> «Du <em>musst</em> gehen.» → Sie sagte, er <em>müsse</em> gehen.</p>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">⚠️ Wenn Konj. I = Indikativ → Konj. II verwenden!</p>
+        </div>
+
+        <!-- Fälle -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <h3 class="font-bold text-lg text-amber-800 mb-3">📐 Die 4 Fälle</h3>
+            <table class="table table-sm text-xs w-full">
+                <thead><tr><th>Fall</th><th>Frage</th><th>Maskulin</th><th>Feminin</th><th>Neutral</th></tr></thead>
+                <tbody>
+                    <tr><td class="font-semibold">Nom.</td><td>Wer?</td><td>der gute Mann</td><td>die gute Frau</td><td>das gute Kind</td></tr>
+                    <tr><td class="font-semibold">Gen.</td><td>Wessen?</td><td>des guten Mannes</td><td>der guten Frau</td><td>des guten Kindes</td></tr>
+                    <tr><td class="font-semibold">Dat.</td><td>Wem?</td><td>dem guten Mann</td><td>der guten Frau</td><td>dem guten Kind</td></tr>
+                    <tr><td class="font-semibold">Akk.</td><td>Wen?</td><td>den guten Mann</td><td>die gute Frau</td><td>das gute Kind</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Aktiv/Passiv -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <h3 class="font-bold text-lg text-purple-800 mb-3">🔄 Aktiv ↔ Passiv</h3>
+            <p class="text-sm text-gray-600 mb-2"><strong>Formel:</strong> Passiv = «werden» + Partizip II</p>
+            <div class="bg-gray-50 rounded-lg p-3 text-sm space-y-2">
+                <p><strong>Aktiv:</strong> Der Hund beisst den Mann.</p>
+                <p><strong>Passiv:</strong> Der Mann <em>wird</em> vom Hund <em>gebissen</em>.</p>
+                <p class="mt-2"><strong>Nominal:</strong> Trotz des Regens...</p>
+                <p><strong>Verbal:</strong> Obwohl es regnete...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== AUFSATZ-REFERENZ ==================== -->
+<section id="aufsatz-ref" class="max-w-6xl mx-auto px-4 pb-16">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">✍️ Aufsatz-Referenz</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <h3 class="font-bold text-lg text-purple-800 mb-3">📖 Erzählung</h3>
+            <div class="space-y-2 text-sm text-gray-700">
+                <p><strong>1. Einleitung (10%):</strong> Setting, Figuren, Ausgangslage</p>
+                <p><strong>2. Aufsteigende Handlung (30%):</strong> Problem/Konflikt einführen</p>
+                <p><strong>3. Höhepunkt (20%):</strong> Spannungshöhepunkt, Wendung</p>
+                <p><strong>4. Absteigende Handlung (20%):</strong> Auflösung</p>
+                <p><strong>5. Schluss (20%):</strong> Reflexion, Pointe, offenes Ende</p>
+            </div>
+            <div class="mt-3 bg-purple-50 rounded-lg p-3 text-xs">
+                <strong>Stilmittel für Spannung:</strong> Kurze Sätze, wörtliche Rede, Sinneseindrücke, innerer Monolog, Zeitdehnung am Höhepunkt
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border">
+            <h3 class="font-bold text-lg text-blue-800 mb-3">💬 Erörterung</h3>
+            <div class="space-y-2 text-sm text-gray-700">
+                <p><strong>1. Einleitung:</strong> Thema einführen, Aktualität zeigen</p>
+                <p><strong>2. These + Pro-Argumente:</strong> 3 Argumente, je mit Beispiel</p>
+                <p><strong>3. Antithese + Contra:</strong> 2 Argumente, fair darstellen</p>
+                <p><strong>4. Synthese/Schluss:</strong> Eigene Position begründen</p>
+            </div>
+            <div class="mt-3 bg-blue-50 rounded-lg p-3 text-xs">
+                <strong>Argument-Formel:</strong> Behauptung → Begründung → Beispiel → Rückbezug zum Thema
+            </div>
+        </div>
+    </div>
+
+    <!-- Literarische Texte Übersicht -->
+    <div class="bg-white rounded-xl p-6 shadow-sm border mt-6">
+        <h3 class="font-bold text-lg text-gray-800 mb-3">📚 Literarische Texte der ZAP 2015–2025</h3>
+        <p class="text-sm text-gray-500 mb-3">Diese Texte bilden die Grundlage der Sprachprüfung – sie zeigen dir, welche Art von Texten drankommt.</p>
+        <div class="overflow-x-auto">
+            <table class="table table-sm text-xs w-full">
+                <thead><tr><th>Jahr</th><th>Text</th><th>Autor/in</th><th>Thema</th></tr></thead>
+                <tbody>
+                    <tr><td>2025</td><td>«Schiffe»</td><td>Marlene Röder</td><td>Erinnerung, Freundschaft, Verlust</td></tr>
+                    <tr><td>2024</td><td>«Denn schliesslich ist letztes Mal…»</td><td>Kirsten Boie</td><td>Alltagsrassismus, Zivilcourage</td></tr>
+                    <tr><td>2023</td><td>«Der Liebhaber der Mutter»</td><td>Thomas Hürlimann</td><td>Familie, Geheimnis, Beobachtung</td></tr>
+                    <tr><td>2022</td><td>«Die Kunst, einen Hahn zu fangen»</td><td>Siegfried Lenz</td><td>Dorfgemeinschaft, Witz, List</td></tr>
+                    <tr><td>2021</td><td>«Eine grössere Anschaffung»</td><td>Wolfgang Hildesheimer</td><td>Absurde Komik, Betrug, Ironie</td></tr>
+                    <tr><td>2020</td><td>«Die Zeit ist ein Ding mit Beulen»</td><td>Hans M. van den Brink</td><td>Kindheitserinnerung, Reise</td></tr>
+                    <tr><td>2019</td><td>Aus «Baba Dunjas letzte Liebe»</td><td>Alina Bronsky</td><td>Dorfgemeinschaft, Erinnerung</td></tr>
+                    <tr><td>2018</td><td>«Der Spaziergang»</td><td>Marie Luise Kaschnitz</td><td>Alltag, innere Welt</td></tr>
+                    <tr><td>2017</td><td>«Hauptbahnhof»</td><td>Ulrike Ulrich</td><td>Nacht, Aussenseiter, Stadt</td></tr>
+                    <tr><td>2016</td><td>«Der Bassist»</td><td>Franz Hohler</td><td>Musik, Trauer, Überraschung</td></tr>
+                    <tr><td>2015</td><td>«Kaspar Hauser» (Sachtext)</td><td>Roman Bucheli (NZZ)</td><td>Legende, Geschichte</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-8 px-4">
+    <div class="max-w-6xl mx-auto text-center">
+        <p class="text-2xl mb-2">🎯 Du schaffst das!</p>
+        <p class="text-gray-400">Basierend auf der Analyse aller ZAP-Prüfungen 2015–2025 · Kanton Zürich</p>
+        <p class="text-gray-500 text-sm mt-2">Systematische Vorbereitung ist der Schlüssel zum Erfolg. Jeden Tag ein Schritt näher zum Ziel!</p>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+    // Countdown & Progress
+    function updateCountdown() {
+        const examDate = new Date('2026-02-25');
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        const diff = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
+        document.getElementById('countdown').textContent = Math.max(0, diff);
+        document.getElementById('daysLeft').textContent = Math.max(0, diff);
+    }
+
+    function updateProgress() {
+        const checkboxes = document.querySelectorAll('.task-checkbox');
+        const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+        const total = checkboxes.length;
+        const percent = Math.round((checked / total) * 100);
+        document.getElementById('progressBar').style.width = percent + '%';
+        document.getElementById('progressText').textContent = checked;
+
+        // Save to localStorage
+        const states = Array.from(checkboxes).map(cb => cb.checked);
+        localStorage.setItem('zap_progress', JSON.stringify(states));
+    }
+
+    function loadProgress() {
+        const saved = localStorage.getItem('zap_progress');
+        if (saved) {
+            const states = JSON.parse(saved);
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            states.forEach((state, i) => {
+                if (checkboxes[i]) checkboxes[i].checked = state;
+            });
+            updateProgress();
+        }
+    }
+
+    updateCountdown();
+    loadProgress();
+    setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
